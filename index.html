@@ -34,7 +34,7 @@
 
         /* --- STYLING UNTUK LOGO --- */
         .logo {
-            width: 200px; /* Ukuran diperbesar menjadi 200px */
+            width: 200px;
             height: auto;
             margin: 0 auto 20px auto;
             display: block;
@@ -191,17 +191,21 @@
             <span class="data-label">Divisi</span>
             <div class="data-value" id="resDivisi">-</div>
 
+            <span class="data-label">Jabatan</span>
+            <div class="data-value" id="resJabatan">-</div>
+
             <span class="data-label">Status</span>
             <div class="data-value" id="resStatus">-</div>
         </div>
     </div>
 
     <script>
+        // Database sementara (Mock Data) sudah ditambahkan kategori "jabatan"
         const dataPendaftar = [
-            { nim: "2400111", nama: "Andi Saputra", divisi: "Acara", status: "Lolos" },
-            { nim: "2400222", nama: "Budi Santoso", divisi: "Humas", status: "Lolos" },
-            { nim: "2400333", nama: "Citra Kirana", divisi: "Pubdok", status: "Tidak Lolos" },
-            { nim: "2400444", nama: "Dewi Lestari", divisi: "Logistik", status: "Lolos" }
+            { nim: "2400111", nama: "Andi Saputra", divisi: "Acara", jabatan: "Koordinator", status: "Lolos" },
+            { nim: "2400222", nama: "Budi Santoso", divisi: "Humas", jabatan: "Wakil Koordinator", status: "Lolos" },
+            { nim: "2400333", nama: "Citra Kirana", divisi: "Pubdok", jabatan: "Staff", status: "Tidak Lolos" },
+            { nim: "2400444", nama: "Dewi Lestari", divisi: "Logistik", jabatan: "Staff", status: "Lolos" }
         ];
 
         function cekPengumuman() {
@@ -209,6 +213,7 @@
             const hasilContainer = document.getElementById("hasil-container");
             const resNama = document.getElementById("resNama");
             const resDivisi = document.getElementById("resDivisi");
+            const resJabatan = document.getElementById("resJabatan"); // Variabel baru untuk jabatan
             const resStatus = document.getElementById("resStatus");
 
             if (inputUser === "") {
@@ -222,8 +227,10 @@
             hasilContainer.className = ""; 
 
             if (hasilCari) {
+                // Menampilkan data jika ditemukan
                 resNama.innerText = hasilCari.nama;
                 resDivisi.innerText = hasilCari.divisi;
+                resJabatan.innerText = hasilCari.jabatan; // Menampilkan jabatan
                 resStatus.innerText = hasilCari.status;
 
                 if (hasilCari.status === "Lolos") {
@@ -232,8 +239,10 @@
                     hasilContainer.classList.add("hasil-gagal");
                 }
             } else {
+                // Tampilan jika data tidak ditemukan
                 resNama.innerText = "Tidak ditemukan";
                 resDivisi.innerText = "-";
+                resJabatan.innerText = "-"; // Mengosongkan jabatan jika tidak ada
                 resStatus.innerText = "NIM tidak terdaftar";
                 hasilContainer.classList.add("hasil-notfound");
             }
