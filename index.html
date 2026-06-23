@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kepanitiaan FEAST 2026</title>
+    <style>
+        /* Mengatur font dan latar belakang gelap dengan gradien ungu */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d0a14 0%, #221236 50%, #0d0a14 100%);
+            color: #e2dcf0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Desain kotak utama dengan efek Glassmorphism */
+        .container {
+            background: rgba(35, 20, 60, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* --- STYLING UNTUK LOGO --- */
+        .logo {
+            width: 200px; /* Ukuran diperbesar menjadi 200px */
+            height: auto;
+            margin: 0 auto 20px auto;
+            display: block;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+        }
+
+        .header h1 {
+            color: #ffffff;
+            margin-bottom: 5px;
+            margin-top: 0;
+            font-size: 26px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(157, 78, 221, 0.3);
+        }
+
+        .header p {
+            color: #b0a3c9;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Desain form input elegan */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            padding: 14px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #4a356b;
+            color: #ffffff;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]::placeholder {
+            color: #7b689c;
+        }
+
+        input[type="text"]:focus {
+            border-color: #9d4edd;
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+            outline: none;
+        }
+
+        button {
+            padding: 14px 15px;
+            background: linear-gradient(135deg, #7b2cbf 0%, #5a189a 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(90, 24, 154, 0.4);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(157, 78, 221, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Desain area hasil pengumuman */
+        #hasil-container {
+            margin-top: 30px;
+            padding: 25px 20px;
+            border-radius: 12px;
+            display: none; 
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Warna spesifik untuk status */
+        .hasil-lolos {
+            background: rgba(21, 87, 36, 0.2);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: #a3cfbb;
+        }
+        .hasil-lolos .data-value { color: #d1e7dd; }
+
+        .hasil-gagal {
+            background: rgba(114, 28, 36, 0.2);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #f1aeb5;
+        }
+        .hasil-gagal .data-value { color: #f8d7da; }
+
+        .hasil-notfound {
+            background: rgba(133, 100, 4, 0.2);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            color: #ffe69c;
+        }
+        .hasil-notfound .data-value { color: #fff3cd; }
+
+        .data-label {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            display: block;
+            margin-top: 15px;
+        }
+
+        .data-label:first-child {
+            margin-top: 0;
+        }
+
+        .data-value {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 4px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <img src="FEAST_LOGO-removebg-preview.png" alt="Logo FEAST 2026" class="logo">
+            
+            <h1>Pengumuman FEAST 2026</h1>
+            <p>Silakan masukkan NIM Anda untuk melihat hasil seleksi kepanitiaan.</p>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="inputNim" placeholder="Masukkan NIM" autocomplete="off">
+            <button onclick="cekPengumuman()">Cek Hasil</button>
+        </div>
+
+        <div id="hasil-container">
+            <span class="data-label">Nama Lengkap</span>
+            <div class="data-value" id="resNama">-</div>
+
+            <span class="data-label">Divisi</span>
+            <div class="data-value" id="resDivisi">-</div>
+
+            <span class="data-label">Status</span>
+            <div class="data-value" id="resStatus">-</div>
+        </div>
+    </div>
+
+    <script>
+        const dataPendaftar = [
+            { nim: "2400111", nama: "Andi Saputra", divisi: "Acara", status: "Lolos" },
+            { nim: "2400222", nama: "Budi Santoso", divisi: "Humas", status: "Lolos" },
+            { nim: "2400333", nama: "Citra Kirana", divisi: "Pubdok", status: "Tidak Lolos" },
+            { nim: "2400444", nama: "Dewi Lestari", divisi: "Logistik", status: "Lolos" }
+        ];
+
+        function cekPengumuman() {
+            const inputUser = document.getElementById("inputNim").value.trim();
+            const hasilContainer = document.getElementById("hasil-container");
+            const resNama = document.getElementById("resNama");
+            const resDivisi = document.getElementById("resDivisi");
+            const resStatus = document.getElementById("resStatus");
+
+            if (inputUser === "") {
+                alert("Harap masukkan NIM terlebih dahulu!");
+                return;
+            }
+
+            const hasilCari = dataPendaftar.find(data => data.nim === inputUser);
+
+            hasilContainer.style.display = "block";
+            hasilContainer.className = ""; 
+
+            if (hasilCari) {
+                resNama.innerText = hasilCari.nama;
+                resDivisi.innerText = hasilCari.divisi;
+                resStatus.innerText = hasilCari.status;
+
+                if (hasilCari.status === "Lolos") {
+                    hasilContainer.classList.add("hasil-lolos");
+                } else {
+                    hasilContainer.classList.add("hasil-gagal");
+                }
+            } else {
+                resNama.innerText = "Tidak ditemukan";
+                resDivisi.innerText = "-";
+                resStatus.innerText = "NIM tidak terdaftar";
+                hasilContainer.classList.add("hasil-notfound");
+            }
+        }
+    </script>
+
+</body>
+</html>
